@@ -1,0 +1,1 @@
+const test=require("node:test");const assert=require("node:assert");const{computeKpis}=require("../app");test("kpis",()=>{const k=computeKpis([{channel:"A",conversions:2,revenue:100}]);assert.equal(k.avgRevenue,50);assert.equal(k.bestChannel,"A")});
