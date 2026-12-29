@@ -1,12 +1,12 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Revenue Leak Analytics</title><meta name=description content="TypeScript analytics engine with funnel conversion, cohort retention, linear-regression forecast and anomaly detection in a live dashboard."><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(135deg,#0f172a,#312e81 55%,#0e7490);color:#f8fafc;min-height:100vh}
+<title>Revenue Leak Analytics</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap" rel=stylesheet><link rel=icon href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%2338bdf8%22/></svg>"><meta name=description content="TypeScript analytics engine with funnel conversion, cohort retention, linear-regression forecast and anomaly detection in a live dashboard."><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(135deg,#0f172a,#312e81 55%,#0e7490);color:#f8fafc;min-height:100vh}
 .wrap{max-width:1120px;margin:auto;padding:28px 18px 60px}.glass{background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 h1{font-size:clamp(28px,5vw,52px);margin:8px 0}.tag{display:inline-block;background:#22c55e;color:#052e16;padding:5px 12px;border-radius:99px;font-weight:700;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.kpi{font-size:34px;font-weight:800}.muted{color:#cbd5e1}
 input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#0f172acc;color:#fff;margin:6px 0 12px}
 button{background:linear-gradient(90deg,#22c55e,#06b6d4);border:0;padding:13px 20px;border-radius:12px;font-weight:800;cursor:pointer;color:#042f2e}
 pre{white-space:pre-wrap;background:#020617;border-radius:14px;padding:16px;overflow:auto}.bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)}
-table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}a{color:#7dd3fc}label{font-size:13px;color:#e2e8f0}</style></head><body><main class=wrap>
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}a{color:#7dd3fc}label{font-size:13px;color:#e2e8f0}</style></head><body><a href="#workspace" style="position:absolute;left:-9999px">Skip to content</a><main class=wrap>
 <span class=tag>TypeScript Analytics</span><h1>Revenue Leak Analytics</h1><p class=muted><b>Industry problem:</b> Teams see vanity totals but miss funnel leakage, churn risk and revenue anomalies until the month is already lost.</p><p><b>Solution:</b> TypeScript analytics engine with funnel conversion, cohort retention, linear-regression forecast and anomaly detection in a live dashboard.</p>
 <section class=grid id=kpis></section><section class=glass><h2>Monthly revenue + forecast</h2><canvas id=chart width=1000 height=320 style="width:100%"></canvas><pre id=out></pre></section><section class=glass><h2>Published industry research</h2><div class=grid>
 <div><div class=kpi>46%</div>Integration barriers (Anthropic)</div>
@@ -34,6 +34,35 @@ function exportData(kind){let h=hist();if(!h.length){saveResult();h=hist()}
 function clearHistory(){localStorage.removeItem(KEY);renderHist()}
 function importData(e){let f=e.target.files[0];if(!f)return;f.text().then(t=>{let ta=document.querySelector('textarea');if(ta)ta.value=t;let o=document.getElementById('out');if(o)o.textContent='Imported '+f.name+' ('+t.length+' chars). Now run the tool above.'})}
 renderHist();
+</script>
+<nav style="position:sticky;top:12px;z-index:9;display:flex;justify-content:center"><div style="background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 16px"><a href="#workspace">Open the tool</a> · <a href="https://github.com/umerhamodi/typescript-analytics-dashboard">View code</a></div></nav>
+<section class=glass><h2>Benefits</h2><div class=grid>
+<div><h3>Real inputs</h3><p class=muted>Use your own data and get a result you can act on today.</p></div>
+<div><h3>Saved work</h3><p class=muted>History stays in your browser and exports to JSON or CSV.</p></div>
+<div><h3>Open code</h3><p class=muted>Frontend and backend are public with tests you can run.</p></div></div></section>
+<section class=glass><h2>How it works</h2><ol><li>Enter your data in the tool above.</li><li>Run it and read the traceable result.</li><li>Save or export the output for your team.</li></ol></section>
+<section class="glass tagline-reveal" style="text-align:center"><p class=tagline style="font-size:36px;line-height:40px;font-weight:600;max-width:680px">See revenue leaks before month end. Forecast, funnel and anomaly signals sit on one clear screen.</p></section>
+<section class=glass><h2>Questions</h2>
+<details><summary>Is it free to use?</summary><p class=muted>Yes. It runs in your browser with no account and no card.</p></details>
+<details><summary>Where does my data go?</summary><p class=muted>Saved history stays in your browser until you export or clear it.</p></details>
+<details><summary>Can I run the backend myself?</summary><p class=muted>Yes. Backend code and run steps are in the repository README.</p></details>
+<details><summary>Can I use the output at work?</summary><p class=muted>Export JSON or CSV and load it into your spreadsheet or CRM.</p></details></section>
+<section class=glass style="text-align:center"><h2>Start with your own data</h2><p class=muted>No account. No card. Your first result takes under a minute.</p><a href="#workspace"><button>Use the tool now</button></a></section>
+<footer class=glass><p class=muted>Built by Muhammad Umer Mubarik · <a href="https://github.com/umerhamodi/typescript-analytics-dashboard">Source code</a> · MIT License · Privacy: data stays in your browser</p></footer>
+<style>
+body{background:#1F1F1F;font-family:'Manrope',sans-serif;text-align:center}
+h1{background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:680px;text-wrap:balance}
+p,li{text-wrap:pretty} .glass{border-radius:16px;transition:transform .5s cubic-bezier(0.22,1,0.36,1),opacity .5s cubic-bezier(0.22,1,0.36,1)}
+button{background:#38bdf8;color:#111;padding:8px 12px;transition:transform .3s cubic-bezier(0.22,1,0.36,1),opacity .3s}
+button:hover{opacity:.88;transform:translateY(-1px)} button:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.tag{background:#38bdf8;color:#111} .tagline span{opacity:.3;transition:opacity .6s cubic-bezier(0.22,1,0.36,1)} .tagline span.on{opacity:1}
+@media(max-width:480px){h1{font-size:36px;line-height:40px}.wrap{padding:16px}}
+@media(prefers-reduced-motion:reduce){.tagline span{opacity:1;transition:none}}
+</style>
+<script>
+document.querySelectorAll('.tagline').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){el.querySelectorAll('span').forEach((sp,i)=>setTimeout(()=>sp.classList.add('on'),i*90));io.disconnect()}})},{threshold:.4});io.observe(el)});
 </script></main><script>const rev=[8200,9100,8800,10400,12100,11900,14200,13800,15600,17100,16900,19400];
 function forecast(d){let n=d.length,sx=n*(n-1)/2,sy=d.reduce((a,b)=>a+b),sxy=d.reduce((a,b,i)=>a+b*i,0),sx2=d.reduce((a,b,i)=>a+i*i,0);let m=(n*sxy-sx*sy)/(n*sx2-sx*sx),c=(sy-m*sx)/n;return [0,1,2].map(i=>Math.round(m*(n+i)+c))}
 let f=forecast(rev),mean=rev.reduce((a,b)=>a+b)/12,sd=Math.sqrt(rev.reduce((a,b)=>a+(b-mean)**2,0)/12);
