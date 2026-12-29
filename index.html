@@ -8,7 +8,14 @@ button{background:linear-gradient(90deg,#22c55e,#06b6d4);border:0;padding:13px 2
 pre{white-space:pre-wrap;background:#020617;border-radius:14px;padding:16px;overflow:auto}.bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)}
 table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}a{color:#7dd3fc}label{font-size:13px;color:#e2e8f0}</style></head><body><main class=wrap>
 <span class=tag>TypeScript Analytics</span><h1>Revenue Leak Analytics</h1><p class=muted><b>Industry problem:</b> Teams see vanity totals but miss funnel leakage, churn risk and revenue anomalies until the month is already lost.</p><p><b>Solution:</b> TypeScript analytics engine with funnel conversion, cohort retention, linear-regression forecast and anomaly detection in a live dashboard.</p>
-<section class=grid id=kpis></section><section class=glass><h2>Monthly revenue + forecast</h2><canvas id=chart width=1000 height=320 style="width:100%"></canvas><pre id=out></pre></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
+<section class=grid id=kpis></section><section class=glass><h2>Monthly revenue + forecast</h2><canvas id=chart width=1000 height=320 style="width:100%"></canvas><pre id=out></pre></section><section class=glass><h2>Published industry research</h2><div class=grid>
+<div><div class=kpi>46%</div>Integration barriers (Anthropic)</div>
+<div><div class=kpi>43%</div>Cost barriers (Anthropic)</div>
+<div><div class=kpi>42%</div>Data barriers (Anthropic)</div>
+<div><div class=kpi>61%</div>Data failures (Boomi)</div>
+<div><div class=kpi>25.5%</div>Only this share see real impact (Frends)</div>
+<div><div class=kpi>25%</div>Complexity barrier (Freshworks)</div></div>
+<p class=muted>How this project solves it: working frontend + backend in this repo, tests, traceable output, and no black-box claims — so integration, cost, data quality and complexity are addressed with code people can run and verify, not slides.</p></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
 <p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section></main><script>const rev=[8200,9100,8800,10400,12100,11900,14200,13800,15600,17100,16900,19400];
 function forecast(d){let n=d.length,sx=n*(n-1)/2,sy=d.reduce((a,b)=>a+b),sxy=d.reduce((a,b,i)=>a+b*i,0),sx2=d.reduce((a,b,i)=>a+i*i,0);let m=(n*sxy-sx*sy)/(n*sx2-sx*sx),c=(sy-m*sx)/n;return [0,1,2].map(i=>Math.round(m*(n+i)+c))}
 let f=forecast(rev),mean=rev.reduce((a,b)=>a+b)/12,sd=Math.sqrt(rev.reduce((a,b)=>a+(b-mean)**2,0)/12);

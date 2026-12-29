@@ -24,3 +24,11 @@ GitHub Pages (enable Settings → Pages → Deploy from branch → main / root):
 - Sample data labelled in UI; forecast method is ordinary least squares.
 
 Demo/sample data only where labelled. MIT License.
+
+## Published industry research
+- Anthropic: integration 46%, cost 43%, data 42% barriers
+- Boomi: 61% data failures
+- Frends: only 25.5% see real impact
+- Freshworks: 25% complexity barrier
+
+This project addresses these with runnable frontend+backend, tests and traceable output.
