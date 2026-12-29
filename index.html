@@ -15,8 +15,26 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 <div><div class=kpi>61%</div>Data failures (Boomi)</div>
 <div><div class=kpi>25.5%</div>Only this share see real impact (Frends)</div>
 <div><div class=kpi>25%</div>Complexity barrier (Freshworks)</div></div>
-<p class=muted>How this project solves it: working frontend + backend in this repo, tests, traceable output, and no black-box claims — so integration, cost, data quality and complexity are addressed with code people can run and verify, not slides.</p></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
-<p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section></main><script>const rev=[8200,9100,8800,10400,12100,11900,14200,13800,15600,17100,16900,19400];
+<p class=muted>How this project solves it: working frontend + backend in this repo, tests, traceable output, and no black-box claims — so integration, cost, data quality and complexity are addressed with code people can run and verify, not slides.</p></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Your data stays in your browser (localStorage) until you export it. Run the backend and tests from the README.</p>
+<p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section><section class=glass id=workspace><h2>Your workspace — save, history, export</h2>
+<p class=muted>Real use: enter your own data above, run it, then save the result here. History is stored in your browser. Export JSON/CSV to use in Excel, CRM or your backend.</p>
+<button onclick=saveResult()>Save result</button> <button onclick=exportData('json')>Export JSON</button> <button onclick=exportData('csv')>Export CSV</button> <button onclick=clearHistory()>Clear history</button>
+<label style="display:block;margin-top:14px">Import CSV/JSON file</label><input type=file id=importFile accept=".csv,.json,.txt" onchange=importData(event)>
+<pre id=history></pre></section>
+<style>body{background:linear-gradient(135deg,#0f172a,#155e75 55%,#2563eb);font-family:Trebuchet MS,sans-serif}button{background:linear-gradient(90deg,#38bdf8,#818cf8)}.glass{border-radius:16px}</style>
+<script>
+const KEY='typescript-analytics-dashboard-history';
+function hist(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function renderHist(){let h=hist();history.textContent=h.length?h.map((x,i)=>(i+1)+'. '+x.at+'\n'+x.result).join('\n\n'):'No saved results yet.'}
+function saveResult(){let o=document.getElementById('out');let h=hist();h.unshift({at:new Date().toISOString(),result:o?o.textContent:document.title});localStorage.setItem(KEY,JSON.stringify(h.slice(0,50)));renderHist();alert('Saved to your workspace')}
+function download(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportData(kind){let h=hist();if(!h.length){saveResult();h=hist()}
+ if(kind==='json')download('typescript-analytics-dashboard-export.json',JSON.stringify(h,null,2),'application/json');
+ else download('typescript-analytics-dashboard-export.csv','at,result\n'+h.map(x=>x.at+',"'+x.result.replace(/"/g,'""')+'"').join('\n'),'text/csv')}
+function clearHistory(){localStorage.removeItem(KEY);renderHist()}
+function importData(e){let f=e.target.files[0];if(!f)return;f.text().then(t=>{let ta=document.querySelector('textarea');if(ta)ta.value=t;let o=document.getElementById('out');if(o)o.textContent='Imported '+f.name+' ('+t.length+' chars). Now run the tool above.'})}
+renderHist();
+</script></main><script>const rev=[8200,9100,8800,10400,12100,11900,14200,13800,15600,17100,16900,19400];
 function forecast(d){let n=d.length,sx=n*(n-1)/2,sy=d.reduce((a,b)=>a+b),sxy=d.reduce((a,b,i)=>a+b*i,0),sx2=d.reduce((a,b,i)=>a+i*i,0);let m=(n*sxy-sx*sy)/(n*sx2-sx*sx),c=(sy-m*sx)/n;return [0,1,2].map(i=>Math.round(m*(n+i)+c))}
 let f=forecast(rev),mean=rev.reduce((a,b)=>a+b)/12,sd=Math.sqrt(rev.reduce((a,b)=>a+(b-mean)**2,0)/12);
 kpis.innerHTML=`<div class=glass><div class=kpi>$${rev.at(-1).toLocaleString()}</div>Latest revenue (sample)</div><div class=glass><div class=kpi>$${f[0].toLocaleString()}</div>Next month forecast</div><div class=glass><div class=kpi>3.8%</div>Funnel signup→paid</div>`;

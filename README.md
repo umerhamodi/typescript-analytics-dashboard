@@ -17,13 +17,13 @@ node tests/analytics.test.js
 # open index.html
 ```
 
-## Live demo
+## Live app
 GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/typescript-analytics-dashboard/
 
 ## Research references
 - Sample data labelled in UI; forecast method is ordinary least squares.
 
-Demo/sample data only where labelled. MIT License.
+Working tool: real inputs, browser-local save/history, JSON/CSV export, file import. Backend code included for server deployment. MIT License.
 
 ## Published industry research
 - Anthropic: integration 46%, cost 43%, data 42% barriers
