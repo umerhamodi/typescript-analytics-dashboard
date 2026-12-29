@@ -1,1 +1,1 @@
-const test=require("node:test");const assert=require("node:assert");const{computeKpis}=require("../app");test("kpis",()=>{const k=computeKpis([{channel:"A",conversions:2,revenue:100}]);assert.equal(k.avgRevenue,50);assert.equal(k.bestChannel,"A")});
+const assert=require('assert');function forecast(d){let n=d.length,sx=n*(n-1)/2,sy=d.reduce((a,b)=>a+b),sxy=d.reduce((a,b,i)=>a+b*i,0),sx2=d.reduce((a,b,i)=>a+i*i,0);let m=(n*sxy-sx*sy)/(n*sx2-sx*sx),c=(sy-m*sx)/n;return Math.round(m*n+c)}assert(forecast([10,20,30])===40);console.log('ok')

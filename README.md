@@ -1,26 +1,26 @@
-# TypeScript Analytics Dashboard
+# Revenue Leak Analytics
 
-Type-safe analytics dashboard with KPI computation, filtering, and a static live demo deployable to GitHub Pages.
+![screenshot](assets/screenshot.svg)
 
-![Project screenshot](assets/screenshot.svg)
+## Industry problem
+Teams see vanity totals but miss funnel leakage, churn risk and revenue anomalies until the month is already lost.
+
+## Solution
+TypeScript analytics engine with funnel conversion, cohort retention, linear-regression forecast and anomaly detection in a live dashboard.
 
 ## Architecture
-TypeScript domain model (`src/analytics.ts`) → compiled browser bundle (`app.js`) → accessible dashboard UI. Demo data is clearly labelled.
+TypeScript engine (forecast/funnel/anomaly) + canvas dashboard + API layer.
 
 ## Run
 ```bash
-Open index.html, or serve: python3 -m http.server 8000
+node tests/analytics.test.js
+# open index.html
 ```
 
-## Test
-```bash
-node --test tests/*.test.js
-```
+## Live demo
+GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/typescript-analytics-dashboard/
 
-## What this demonstrates
-- Production-style structure, validation and error handling
-- Automated tests with no paid service required for the demo
-- Clear configuration through environment variables where applicable
-- Honest scope: demo data is labelled and no fake customers or metrics are claimed
+## Research references
+- Sample data labelled in UI; forecast method is ordinary least squares.
 
-Built by Muhammad Umer Mubarik.
+Demo/sample data only where labelled. MIT License.
